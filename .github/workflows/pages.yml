@@ -1,0 +1,66 @@
+name: Publish Osborne CPS to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pages.yml'
+      - 'releases/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Prepare the latest stable CPS, language packs, and firmware
+        shell: bash
+        run: |
+          set -euo pipefail
+          release="$(find releases -mindepth 1 -maxdepth 1 -type d \
+            -regextype posix-extended -regex '.*/Osborne-[0-9]+(\.[0-9]+)+' | sort -V | tail -n 1)"
+          if [[ -z "$release" ]]; then
+            echo 'No stable Osborne release directory was found.' >&2
+            exit 1
+          fi
+          version="${release##*/Osborne-}"
+          test -f "$release/osborne-cps-$version.html"
+          test -f "$release/languages/manifest.json"
+          test -f "$release/release.json"
+          test -f "$release/rtu/osbornedmr.bin"
+          test -f "$release/rtu/tools/debug/updater/updater.bin"
+          test -f "$release/rtu/tools/backup/dumper/dumper.bin"
+          mkdir -p _site/languages _site/rtu
+          cp "$release/osborne-cps-$version.html" _site/index.html
+          cp -a "$release/languages/." _site/languages/
+          cp -a "$release/rtu/." _site/rtu/
+          cp "$release/release.json" _site/release.json
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

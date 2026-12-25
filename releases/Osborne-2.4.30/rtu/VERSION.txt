@@ -1,0 +1,9 @@
+Osborne 2.4.30
+Base: Osborne-2.4.21 source, built as firmware revision 2.4.30
+Target: Baofeng DM-32/DM-32UV, HR_C7000 / CK803S
+CPS: osborne-cps-2.4.30.html (paired version)
+Theme editor: five built-in themes; battery red/green thresholds configurable per theme
+Signal display: horizontal signal rays removed; vertical RX rail retained
+Language packs: ../languages/ contains de, es, fr, it, ru, tr, zh and en reference; cjk.bin supports ru/zh
+Firmware image: rtu/osbornedmr.bin (996672 bytes)
+Physical radio validation: pending
