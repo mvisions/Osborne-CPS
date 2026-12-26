@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102331">
+  <title>Manual ilustrado · Osborne CPS</title>
+  <style>
+    :root { color-scheme: light; --ink:#162a38; --muted:#526674; --line:#d9e2e8; --paper:#fff; --bg:#f1f5f7; --accent:#087f75; --accent-soft:#e7f5f2; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--bg); font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    a { color:#075e9b; }
+    .hero { padding:28px max(22px,calc((100% - 980px)/2)); color:#fff; background:linear-gradient(120deg,#102331,#174c59); }
+    .hero-inner { max-width:980px; margin:auto; }
+    .eyebrow { margin:0 0 5px; color:#b9d9d6; font-size:.78rem; font-weight:750; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { margin:0; font-size:clamp(2rem,6vw,3.15rem); line-height:1.1; }
+    .hero p { max-width:740px; color:#e2eef0; }
+    .back { display:inline-block; margin-top:8px; padding:8px 13px; border:1px solid #8bb3b5; border-radius:8px; color:white; text-decoration:none; }
+    main { max-width:980px; margin:25px auto 60px; padding:0 20px; }
+    .intro,.chapter { margin:16px 0; padding:clamp(18px,4vw,30px); border:1px solid var(--line); border-radius:15px; background:var(--paper); box-shadow:0 5px 18px #1833440a; }
+    h2 { margin:0 0 12px; font-size:1.5rem; line-height:1.25; }
+    h3 { margin:22px 0 6px; font-size:1.08rem; }
+    p { margin:9px 0; }
+    ol,ul { padding-left:1.45rem; }
+    li { margin:5px 0; }
+    .note { margin:15px 0; padding:12px 15px; border-left:4px solid var(--accent); border-radius:6px; background:var(--accent-soft); }
+    .warning { border-left-color:#bd6b13; background:#fff5e8; }
+    .figures { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr)); gap:16px; margin:18px 0; }
+    .figures.cps-gallery { grid-template-columns:minmax(0,1fr); }
+    figure { display:flex; flex-direction:column; align-items:center; margin:0; padding:14px; border:1px solid var(--line); border-radius:12px; background:#f8fafb; }
+    figure img { display:block; max-width:100%; height:auto; max-height:440px; object-fit:contain; image-rendering:pixelated; }
+    figure img.screen { width:min(240px,100%); }
+    figure img.cps { width:min(760px,100%); max-height:none; image-rendering:auto; }
+    figure img.diagram { width:min(440px,100%); image-rendering:auto; }
+    figcaption { width:100%; margin-top:10px; color:var(--muted); font-size:.91rem; }
+    .steps { counter-reset:step; list-style:none; padding:0; }
+    .steps li { position:relative; min-height:35px; margin:10px 0; padding-left:44px; }
+    .steps li::before { position:absolute; left:0; top:0; display:grid; width:30px; height:30px; place-items:center; border-radius:50%; color:white; background:var(--accent); font-weight:750; counter-increment:step; content:counter(step); }
+    footer { max-width:980px; margin:0 auto; padding:0 20px 35px; color:var(--muted); font-size:.9rem; }
+    @media (max-width:600px) { .hero { padding-top:23px; padding-bottom:22px; } main { margin-top:14px; padding:0 12px; } .intro,.chapter { padding:18px; border-radius:11px; } }
+    @media print { body { background:#fff; } .hero { padding:18px 0; color:var(--ink); background:#fff; border-bottom:2px solid var(--ink); } .hero p,.eyebrow { color:var(--muted); } .back { display:none; } main { max-width:none; margin:0; padding:0; } .intro,.chapter { break-inside:avoid; box-shadow:none; } figure { break-inside:avoid; } a { color:inherit; text-decoration:none; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Osborne CPS · DM-32 / DM-32UV</p>
+      <h1>Manual ilustrado</h1>
+      <p>Guía básica para conectar la radio, orientarte por el CPS, preparar canales, escuchar FM y guardar los cambios con seguridad.</p>
+      <a class="back" href="../">← Volver a Osborne CPS</a>
+    </div>
+  </header>
+  <main>
+    <section class="intro">
+      <h2>Antes de empezar</h2>
+      <p>Este manual corresponde al CPS y al firmware <strong>Osborne</strong>. Las capturas de la interfaz se han hecho en Osborne CPS 2.4.32 con datos de ejemplo; no son capturas de OpenDMR ni de una radio conectada. La pantalla FM se identifica expresamente como vista previa del CPS.</p>
+      <p class="note warning"><strong>Haz una copia primero:</strong> lee la configuración de la radio y guarda el archivo en el ordenador antes de modificar frecuencias, contactos o ajustes. Escribir en la radio reemplaza sus datos por los que tienes abiertos en el CPS.</p>
+    </section>
+
+    <section class="chapter">
+      <h2>1. Conectar y guardar una copia</h2>
+      <ol class="steps">
+        <li>Abre <a href="../">Osborne CPS</a> en Chrome o Edge y enciende la radio con Osborne iniciado.</li>
+        <li>Conecta el cable USB. Pulsa <strong>Conectar</strong> y selecciona el puerto de la radio en la ventana del navegador.</li>
+        <li>Pulsa <strong>Leer de la radio</strong> y espera a que acabe la lectura.</li>
+        <li>Pulsa <strong>Guardar archivo</strong> para conservar el codeplug original en tu ordenador.</li>
+      </ol>
+      <p class="note">Si el navegador pregunta si permites el acceso al puerto serie, selecciónalo y confirma. No desconectes el cable durante una lectura, escritura o actualización.</p>
+    </section>
+
+    <section class="chapter">
+      <h2>2. Moverse por los menús</h2>
+      <p>La barra de secciones del CPS agrupa los datos que editas: <strong>Canales</strong>, <strong>Zonas</strong>, <strong>Contactos</strong>, <strong>Listas TG</strong>, <strong>VFO</strong>, <strong>Idiomas</strong>, <strong>Ajustes de radio</strong> y <strong>Firmware</strong>. Pulsa una sección para abrirla; los botones superiores sirven para leer, escribir o guardar el codeplug.</p>
+      <p>En la radio, usa las teclas de navegación para desplazarte por los menús, <strong>Select</strong> para abrir o confirmar y <strong>Back</strong> para volver. Esa navegación es independiente de la interfaz del CPS.</p>
+      <div class="figures"><figure><img class="cps" src="img/main-menu.png" alt="Barra de secciones del Osborne CPS 2.4.32"><figcaption><strong>Secciones del CPS.</strong> Abre aquí el editor de canales, zonas, contactos, VFO y ajustes.</figcaption></figure></div>
+    </section>
+
+    <section class="chapter">
+      <h2>3. Canales y frecuencias</h2>
+      <p>En <strong>Canales</strong> puedes crear o editar canales y definir recepción, transmisión, modo analógico FM o digital DMR y sus parámetros. Las capturas muestran un canal DMR de ejemplo en el CPS. Para un repetidor, RX y TX pueden ser distintas: utiliza los datos facilitados por el operador de ese sistema.</p>
+      <div class="figures cps-gallery">
+        <figure><img class="cps" src="img/channel-idle.png" alt="Editor de canales del Osborne CPS con un canal DMR de ejemplo"><figcaption><strong>Canales en el CPS.</strong> La tabla resume los canales y el panel permite editar RX, TX, modo y potencia. El canal y las frecuencias son datos de ejemplo.</figcaption></figure>
+        <figure><img class="cps" src="img/channel-menu.png" alt="Parámetros DMR de un canal en el Osborne CPS"><figcaption><strong>Parámetros DMR.</strong> Configura código de color (CC), intervalo de tiempo (TS), contacto y lista TG según el sistema que vayas a usar.</figcaption></figure>
+        <figure><img class="cps" src="img/vfo-idle.png" alt="Editor VFO del Osborne CPS con las frecuencias RX y TX"><figcaption><strong>VFO en el CPS.</strong> Permite editar directamente sus frecuencias y modo sin seleccionar un canal guardado; no sustituye la programación de una lista de canales.</figcaption></figure>
+      </div>
+      <p>Las <strong>Zonas</strong> son grupos para ordenar canales y encontrarlos más fácilmente. En el CPS puedes editar su nombre, la pertenencia de los canales y el orden.</p>
+      <div class="figures"><figure><img class="cps" src="img/zones.png" alt="Editor de zonas del Osborne CPS con una zona de ejemplo"><figcaption><strong>Zonas en el CPS.</strong> Selecciona una zona y añade los canales que quieres agrupar.</figcaption></figure></div>
+      <p class="note warning">Programa y transmite únicamente en frecuencias y sistemas cuyo uso tengas autorizado. No cambies TX al azar: una frecuencia de transmisión incorrecta puede causar interferencias.</p>
+    </section>
+
+    <section class="chapter">
+      <h2>4. Contactos y grupos DMR</h2>
+      <p>Los <strong>Contactos</strong> guardan identificadores y nombres de llamada. Las <strong>Listas TG</strong> organizan los grupos de conversación (talkgroups) que quieres recibir. Asegúrate de que el contacto, el tipo de llamada y el grupo coinciden con la configuración del sistema DMR que vas a usar.</p>
+      <div class="figures"><figure><img class="cps" src="img/contacts-menu.png" alt="Editor de contactos del Osborne CPS con un contacto DMR de ejemplo"><figcaption><strong>Contactos en el CPS.</strong> El ejemplo muestra un contacto de grupo con su ID y tipo de llamada.</figcaption></figure></div>
+    </section>
+
+    <section class="chapter">
+      <h2>5. Escaneo</h2>
+      <p>El escaneo recorre los canales incluidos en la lista de escaneo. Configura los canales y sus opciones de escaneo en el CPS; un canal bloqueado o excluido no se detendrá al encontrar actividad. Inicia o detén el escaneo desde la opción correspondiente de la radio.</p>
+      <figure><img class="diagram" src="img/scanning-header.svg" alt="Esquema ilustrativo: el texto Escaneando aparece en la cabecera y las frecuencias RX y TX permanecen visibles"><figcaption><strong>Esquema explicativo (no es una captura).</strong> Mientras escanea, el estado «Escaneando…» se muestra en la cabecera; las frecuencias RX y TX quedan visibles.</figcaption></figure>
+    </section>
+
+    <section class="chapter">
+      <h2>6. Escuchar la radio FM</h2>
+      <p>La opción <strong>FM radio</strong> del menú del firmware es el receptor de radio comercial. No es lo mismo que configurar un canal de voz analógico en modo FM. La imagen es la vista previa FM que dibuja el editor de temas del CPS; no es una captura de la radio ni un control para sintonizarla.</p>
+      <ol>
+        <li>Abre <strong>FM radio</strong> en el menú principal.</li>
+        <li>Usa el control de sintonía de la radio para cambiar de frecuencia; la búsqueda/seek recorre emisoras con señal.</li>
+        <li>Vuelve con <strong>Back</strong> para salir de FM y regresar al modo de radio.</li>
+      </ol>
+      <div class="figures"><figure><img class="screen" src="img/fm-radio.png" alt="Vista previa FM generada por el editor de temas del Osborne CPS"><figcaption><strong>Vista previa FM del CPS.</strong> Sirve para previsualizar el diseño; para escuchar y sintonizar FM hay que usar la radio.</figcaption></figure></div>
+    </section>
+
+    <section class="chapter">
+      <h2>7. Escribir los cambios en la radio</h2>
+      <ol class="steps">
+        <li>Revisa canales, frecuencias, zonas y contactos; conserva guardada la copia original.</li>
+        <li>Pulsa <strong>Escribir en la radio</strong> y espera a que el progreso termine.</li>
+        <li>Deja que la radio se reinicie antes de desconectar el USB.</li>
+      </ol>
+      <p class="note">El botón <strong>Guardar archivo</strong> guarda una copia en el ordenador; no escribe en la radio. <strong>Escribir en la radio</strong> es la operación que transfiere los datos del CPS a la radio.</p>
+    </section>
+
+    <section class="chapter">
+      <h2>8. Idioma de la web, idioma de la radio y firmware</h2>
+      <ul>
+        <li>El selector de idioma de la parte superior cambia los textos del CPS en el navegador.</li>
+        <li>Para cambiar el idioma de la radio, abre <strong>Idiomas</strong>, selecciona Español y pulsa <strong>Escribir en la radio</strong>. Después, en la radio, selecciona el idioma en <strong>Options → Language</strong>.</li>
+        <li>Para actualizar Osborne, conecta la radio y abre <strong>Firmware</strong> en el menú lateral del CPS. Sigue las instrucciones de la pantalla y no interrumpas el proceso. Usa solo firmware destinado al modelo compatible.</li>
+      </ul>
+      <p class="note warning">Una actualización de firmware modifica el software de la radio. Lee las instrucciones y confirma el modelo antes de empezar; mantén la batería cargada y el cable conectado durante toda la operación.</p>
+    </section>
+  </main>
+  <footer>Manual básico de Osborne CPS 2.4.32. Consulta las notas de versión del CPS si una etiqueta o función cambia en versiones posteriores.</footer>
+</body>
+</html>

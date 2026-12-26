@@ -1,0 +1,5 @@
+Osborne 2.4.32
+Base image: Osborne 2.4.31 with TETRA ACELP tables installed in the reserved slot
+Target: Baofeng DM-32/DM-32UV, HR_C7000 / CK803S
+CPS: osborne-cps-2.4.32.html (paired version)
+Physical TETRA voice validation: pending
