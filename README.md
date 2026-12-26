@@ -4,15 +4,15 @@ Web CPS, firmware y paquetes de idioma para radios compatibles Osborne.
 
 ## Usar el CPS web
 
-Abre [Osborne CPS](https://mvisions.github.io/Osborne-CPS/) en Chrome o Edge y conecta la radio por USB. El CPS obtiene el firmware y los idiomas publicados desde este sitio; no hace falta descargar los paquetes por separado. En **Firmware**, pulsa **Actualizar Osborne** para escribir el firmware en la radio.
+Abre [Osborne CPS](https://mvisions.github.io/Osborne-CPS/) en Chrome o Edge y conecta la radio por USB. El CPS obtiene el firmware y los idiomas publicados desde este sitio; no hace falta descargar los paquetes por separado. En **Firmware**, pulsa **Actualizar Osborne** para escribir el firmware en la radio. Consulta el [manual ilustrado](https://mvisions.github.io/Osborne-CPS/manual/) para aprender a navegar por el CPS, programar canales y usar las funciones básicas de la radio.
 
-La versión publicada actual es 2.4.30. El CPS comprueba las nuevas versiones disponibles en [Releases](https://github.com/mvisions/Osborne-CPS/releases) y permite descargar el CPS actualizado. Los archivos de una versión están en `releases/Osborne-x.y.z/`.
+La versión publicada actual es 2.4.31. El CPS comprueba las nuevas versiones disponibles en [Releases](https://github.com/mvisions/Osborne-CPS/releases) y permite descargar el CPS actualizado. Los archivos de una versión están en `releases/Osborne-x.y.z/`.
 
 ## Idiomas
 
 El CPS carga automáticamente el manifiesto y los paquetes de idioma. Incluye alemán, español, francés, inglés de referencia, italiano, ruso, turco y chino. Ruso y chino usan `cjk.bin`; el CPS lo instala automáticamente cuando se necesita, también después de actualizar firmware.
 
-Consulta [las instrucciones de idiomas](releases/Osborne-2.4.30/languages/README.md) y las [notas de versión](releases/Osborne-2.4.30/RELEASE-NOTES-v2.4.30.md).
+Consulta [las instrucciones de idiomas](releases/Osborne-2.4.31/languages/README.md) y las [notas de versión](releases/Osborne-2.4.31/RELEASE-NOTES-v2.4.31.md).
 
 ## Publicación
 

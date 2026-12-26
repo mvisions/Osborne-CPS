@@ -23,7 +23,7 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Prepare the latest stable CPS, language packs, and firmware
+      - name: Prepare the latest stable CPS, language packs, firmware, and manual
         shell: bash
         run: |
           set -euo pipefail
@@ -40,10 +40,12 @@ jobs:
           test -f "$release/rtu/osbornedmr.bin"
           test -f "$release/rtu/tools/debug/updater/updater.bin"
           test -f "$release/rtu/tools/backup/dumper/dumper.bin"
-          mkdir -p _site/languages _site/rtu
+          test -f "$release/manual/index.html"
+          mkdir -p _site/languages _site/rtu _site/manual
           cp "$release/osborne-cps-$version.html" _site/index.html
           cp -a "$release/languages/." _site/languages/
           cp -a "$release/rtu/." _site/rtu/
+          cp -a "$release/manual/." _site/manual/
           cp "$release/release.json" _site/release.json
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

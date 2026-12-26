@@ -1108,6 +1108,7 @@ main { overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; }
         </div>
         <div class="group">
             <button id="btnManual" type="button" class="ghost" data-i18n="manualButton">Manual</button>
+            <button id="btnManualIllustrated" type="button" class="ghost" data-i18n="manualIllustrated">Manual ilustrado</button>
             <select id="selLang" class="toolbar-select" title="Seleccionar idioma"></select>
         </div>
     </div>
@@ -3962,6 +3963,7 @@ const LANG = {
     texts: {
         title: 'Osborne CPS 2.4.31',
         manualButton: 'Manual',
+        manualIllustrated: 'Illustrated manual',
         manualClose: 'Close',
         manualTitle: 'Quick guide',
         manualIntro: 'This guide covers the basics of setting up and using your radio with Osborne CPS.',
@@ -4615,6 +4617,7 @@ const LANG = {
     texts: {
         title: 'Osborne CPS 2.4.31',
         manualButton: 'Manual',
+        manualIllustrated: 'Manual ilustrado',
         manualClose: 'Cerrar',
         manualTitle: 'Guía rápida',
         manualIntro: 'Esta guía explica lo básico para preparar y usar la radio con Osborne CPS.',
@@ -5267,6 +5270,8 @@ const LANG = {
     htmlLang: 'ru',
     texts: {
         title: 'Osborne CPS 2.4.31',
+        manualButton: 'Руководство',
+        manualIllustrated: 'Иллюстрированное руководство',
         connect: 'Подключить',
         disconnect: 'Отключить',
         speedAuto: 'Автовыбор скорости',
@@ -5893,7 +5898,9 @@ const LANG = {
     name: '中文',
     htmlLang: 'zh-CN',
     texts: {
-        title: 'OpenDMR 写频',
+        title: 'Osborne CPS 2.4.31',
+        manualButton: '手册',
+        manualIllustrated: '图解手册',
         connect: '连接电台',
         disconnect: '断开',
         speedAuto: '自动速率',
@@ -16733,6 +16740,7 @@ function init() {
     applyTexts();
     const manualDialog = $('manualDialog');
     $('btnManual').addEventListener('click', () => manualDialog.showModal());
+    $('btnManualIllustrated').addEventListener('click', () => window.open(new URL('manual/', location.href).href, '_blank', 'noopener'));
     $('btnManualClose').addEventListener('click', () => manualDialog.close());
     manualDialog.addEventListener('click', (event) => {
         if (event.target === manualDialog) manualDialog.close();
