@@ -1034,6 +1034,31 @@ main { overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; }
 @media (prefers-reduced-motion: reduce) {
     #osborne-splash { transition: none; }
 }
+.manual-dialog {
+    width: min(720px, calc(100vw - 32px)); max-width: none; max-height: min(86vh, 820px);
+    padding: 0; overflow: hidden; color: var(--text); background: var(--panel);
+    border: 1px solid var(--line-strong); border-radius: 16px; box-shadow: 0 24px 80px rgba(0,0,0,.36);
+}
+.manual-dialog::backdrop { background: rgba(8, 13, 18, .68); backdrop-filter: blur(3px); }
+.manual-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 18px 22px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.manual-eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .09em; }
+.manual-head h2 { margin: 0; font-size: 22px; }
+.manual-close { flex: none; display: inline-flex; align-items: center; gap: 5px; }
+.manual-close span:first-child { font-size: 22px; line-height: 1; }
+.manual-content { padding: 4px 22px 22px; overflow: auto; max-height: calc(min(86vh, 820px) - 74px); line-height: 1.55; }
+.manual-content section { margin-top: 18px; }
+.manual-content h3 { margin: 0 0 7px; font-size: 15px; }
+.manual-content p { margin: 12px 0; }
+.manual-content ol, .manual-content ul { margin: 6px 0 0; padding-left: 23px; }
+.manual-content li { margin: 6px 0; }
+.manual-note { padding: 11px 13px; border-left: 3px solid var(--accent); border-radius: 5px; background: var(--panel-2); }
+@media (max-width: 600px) {
+    .manual-dialog { width: calc(100vw - 20px); max-height: 90vh; border-radius: 12px; }
+    .manual-head { padding: 15px; }
+    .manual-content { padding: 2px 15px 16px; max-height: calc(90vh - 66px); }
+    .manual-head h2 { font-size: 19px; }
+}
 </style>
 </head>
 <body>
@@ -1082,6 +1107,7 @@ main { overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; }
             </button>
         </div>
         <div class="group">
+            <button id="btnManual" type="button" class="ghost" data-i18n="manualButton">Manual</button>
             <select id="selLang" class="toolbar-select" title="Seleccionar idioma"></select>
         </div>
     </div>
@@ -1153,6 +1179,44 @@ main { overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; }
     </nav>
     <main id="content"></main>
 </div>
+
+<dialog id="manualDialog" class="manual-dialog" aria-labelledby="manualTitle">
+    <div class="manual-head">
+        <div>
+            <p class="manual-eyebrow">OSBORNE CPS · DM-32 / DM-32UV</p>
+            <h2 id="manualTitle" data-i18n="manualTitle">Guía rápida</h2>
+        </div>
+        <button id="btnManualClose" class="ghost manual-close" type="button"><span aria-hidden="true">×</span><span data-i18n="manualClose">Close</span></button>
+    </div>
+    <div class="manual-content">
+        <p data-i18n="manualIntro">Esta guía explica lo básico para preparar y usar la radio con Osborne CPS.</p>
+        <section>
+            <h3 data-i18n="manualStartTitle">1. Conectar y leer la radio</h3>
+            <ol>
+                <li data-i18n="manualStart1">Abre el CPS en Chrome o Edge. Conecta el cable USB bien y enciende la radio.</li>
+                <li data-i18n="manualStart2">Pulsa «Conectar» y elige el puerto de la radio en la ventana del navegador.</li>
+                <li data-i18n="manualStart3">Pulsa «Leer de la radio» para cargar su configuración actual antes de cambiar nada.</li>
+            </ol>
+        </section>
+        <section>
+            <h3 data-i18n="manualMenuTitle">2. Moverse por el menú lateral</h3>
+            <ul>
+                <li data-i18n="manualChannels">Canales: frecuencias, modo FM/DMR y parámetros de cada canal.</li>
+                <li data-i18n="manualZones">Zonas: organiza los canales en grupos para encontrarlos fácilmente.</li>
+                <li data-i18n="manualContacts">Contactos y Listas TG: configura a quién llamar y qué grupos escuchar en DMR.</li>
+                <li data-i18n="manualOther">VFO sirve para trabajar directamente con una frecuencia; Ajustes de radio reúne opciones generales. Pulsa cualquier sección para abrirla.</li>
+            </ul>
+        </section>
+        <section>
+            <h3 data-i18n="manualSaveTitle">3. Guardar los cambios</h3>
+            <ol>
+                <li data-i18n="manualSave1">Edita o añade elementos en la sección que necesites. «Guardar archivo» conserva una copia en el ordenador.</li>
+                <li data-i18n="manualSave2">Cuando quieras pasar los cambios a la radio, pulsa «Escribir en la radio» y espera a que termine; la radio se reiniciará.</li>
+            </ol>
+        </section>
+        <p class="manual-note" data-i18n="manualNote">Consejo: conserva una copia del archivo antes de hacer cambios importantes. «Leer» trae datos de la radio al CPS; «Escribir» envía los datos del CPS a la radio.</p>
+    </div>
+</dialog>
 
 <div id="toast" hidden></div>
 <script type="module">
@@ -3897,6 +3961,23 @@ const LANG = {
     htmlLang: 'en',
     texts: {
         title: 'Osborne CPS 2.4.30',
+        manualButton: 'Manual',
+        manualClose: 'Close',
+        manualTitle: 'Quick guide',
+        manualIntro: 'This guide covers the basics of setting up and using your radio with Osborne CPS.',
+        manualStartTitle: '1. Connect and read the radio',
+        manualStart1: 'Open the CPS in Chrome or Edge. Connect the USB cable firmly and switch on the radio.',
+        manualStart2: 'Click Connect and choose the radio port in the browser window.',
+        manualStart3: 'Click Read radio to load its current configuration before making changes.',
+        manualMenuTitle: '2. Navigate the sidebar menu',
+        manualChannels: 'Channels: frequencies, FM/DMR mode, and settings for each channel.',
+        manualZones: 'Zones: organize channels into groups so they are easier to find.',
+        manualContacts: 'Contacts and TG lists: set who to call and which DMR groups to listen to.',
+        manualOther: 'VFO is for working directly with a frequency; Radio settings contains general options. Click any section to open it.',
+        manualSaveTitle: '3. Save your changes',
+        manualSave1: 'Edit or add items in the section you need. Save file keeps a copy on your computer.',
+        manualSave2: 'To transfer changes to the radio, click Write radio and wait for it to finish; the radio will restart.',
+        manualNote: 'Tip: keep a copy of the file before making important changes. Read brings data from the radio into the CPS; Write sends data from the CPS to the radio.',
         connect: 'Connect',
         disconnect: 'Disconnect',
         speedAuto: 'Auto speed',
@@ -4533,6 +4614,23 @@ const LANG = {
     htmlLang: 'es',
     texts: {
         title: 'Osborne CPS 2.4.30',
+        manualButton: 'Manual',
+        manualClose: 'Cerrar',
+        manualTitle: 'Guía rápida',
+        manualIntro: 'Esta guía explica lo básico para preparar y usar la radio con Osborne CPS.',
+        manualStartTitle: '1. Conectar y leer la radio',
+        manualStart1: 'Abre el CPS en Chrome o Edge. Conecta el cable USB bien y enciende la radio.',
+        manualStart2: 'Pulsa «Conectar» y elige el puerto de la radio en la ventana del navegador.',
+        manualStart3: 'Pulsa «Leer de la radio» para cargar su configuración actual antes de cambiar nada.',
+        manualMenuTitle: '2. Moverse por el menú lateral',
+        manualChannels: 'Canales: frecuencias, modo FM/DMR y parámetros de cada canal.',
+        manualZones: 'Zonas: organiza los canales en grupos para encontrarlos fácilmente.',
+        manualContacts: 'Contactos y Listas TG: configura a quién llamar y qué grupos escuchar en DMR.',
+        manualOther: 'VFO sirve para trabajar directamente con una frecuencia; Ajustes de radio reúne opciones generales. Pulsa cualquier sección para abrirla.',
+        manualSaveTitle: '3. Guardar los cambios',
+        manualSave1: 'Edita o añade elementos en la sección que necesites. «Guardar archivo» conserva una copia en el ordenador.',
+        manualSave2: 'Cuando quieras pasar los cambios a la radio, pulsa «Escribir en la radio» y espera a que termine; la radio se reiniciará.',
+        manualNote: 'Consejo: conserva una copia del archivo antes de hacer cambios importantes. «Leer» trae datos de la radio al CPS; «Escribir» envía los datos del CPS a la radio.',
         connect: 'Conectar',
         disconnect: 'Desconectar',
         speedAuto: 'Velocidad automática',
@@ -16633,6 +16731,12 @@ function init() {
     applyIcons();
     initCpsUpdater();
     applyTexts();
+    const manualDialog = $('manualDialog');
+    $('btnManual').addEventListener('click', () => manualDialog.showModal());
+    $('btnManualClose').addEventListener('click', () => manualDialog.close());
+    manualDialog.addEventListener('click', (event) => {
+        if (event.target === manualDialog) manualDialog.close();
+    });
     document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => {
         app.tab = b.dataset.tab;
         render();
