@@ -1,0 +1,7 @@
+Osborne 2.4.31
+Base: Osborne-2.4.21 source, built as firmware revision 2.4.31
+Target: Baofeng DM-32/DM-32UV, HR_C7000 / CK803S
+CPS: osborne-cps-2.4.31.html (paired version)
+Language packs: languages/ contains de, es, fr, it, ru, tr, zh and en reference; cjk.bin supports ru/zh
+Scan display: localized scanning status in the top header; RX/TX frequencies remain visible in channel and VFO scans
+Physical radio validation: pending
