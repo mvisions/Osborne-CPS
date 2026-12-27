@@ -6,7 +6,7 @@ Web CPS, firmware y paquetes de idioma para radios compatibles Osborne.
 
 Abre [Osborne CPS](https://mvisions.github.io/Osborne-CPS/) en Chrome o Edge y conecta la radio por USB. El CPS obtiene el firmware y los idiomas publicados desde este sitio; no hace falta descargar los paquetes por separado. En **Firmware**, pulsa **Actualizar Osborne** para escribir el firmware en la radio. Consulta el [manual ilustrado](https://mvisions.github.io/Osborne-CPS/manual/) para aprender a navegar por el CPS, programar canales y usar las funciones básicas de la radio.
 
-La versión publicada actual es 2.4.33. El CPS comprueba las nuevas versiones disponibles en [Releases](https://github.com/mvisions/Osborne-CPS/releases) y permite descargar el CPS actualizado. Los archivos de una versión están en `releases/Osborne-x.y.z/`.
+La versión publicada actual es 2.4.34. Incluye la página **Ir a casa** para leer, editar, añadir y escribir los destinos GPS guardados por el firmware. Los archivos de cada versión están en `releases/Osborne-x.y.z/`.
 
 ## Actualizacion automatica del firmware
 
@@ -16,11 +16,11 @@ El CPS sincroniza cada hora la ultima release estable de [DM32-Osborne-Firmware]
 
 El CPS carga automáticamente el manifiesto y los paquetes de idioma. Incluye alemán, español, francés, inglés de referencia, italiano, ruso, turco y chino. Ruso y chino usan `cjk.bin`; el CPS lo instala automáticamente cuando se necesita, también después de actualizar firmware.
 
-Consulta [las instrucciones de idiomas](releases/Osborne-2.4.33/languages/README.md) y las [notas de versión](releases/Osborne-2.4.33/RELEASE-NOTES-v2.4.33.md).
+Consulta [las instrucciones de idiomas](releases/Osborne-2.4.34/languages/README.md) y las [notas de versión](releases/Osborne-2.4.34/RELEASE-NOTES-v2.4.34.md).
 
 ## Código fuente del firmware
 
-La fuente pública del firmware está en [DM32-Osborne-Firmware](https://github.com/mvisions/DM32-Osborne-Firmware), con la release correspondiente en la etiqueta `v2.4.33`.
+La fuente pública del firmware está en [DM32-Osborne-Firmware](https://github.com/mvisions/DM32-Osborne-Firmware), con la release correspondiente en la etiqueta `v2.4.34`.
 
 ## Publicación
 

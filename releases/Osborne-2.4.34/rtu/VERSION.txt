@@ -1,0 +1,3 @@
+Osborne 2.4.34
+Base: Osborne 2.4.33 + SOS Morse / visual alert + named GPS destinations
+TETRA Voice: channel and VFO
