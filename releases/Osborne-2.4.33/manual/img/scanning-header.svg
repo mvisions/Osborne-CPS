@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" role="img" aria-labelledby="title desc">
+  <title id="title">Estado de escaneo con frecuencias visibles</title>
+  <desc id="desc">Representación de una pantalla Osborne: el texto Escaneando aparece en la cabecera y los valores RX y TX siguen visibles.</desc>
+  <rect width="460" height="300" rx="18" fill="#06131b"/>
+  <rect x="14" y="14" width="432" height="36" rx="5" fill="#102b3a"/>
+  <text x="30" y="39" fill="#e8f1f4" font-family="system-ui,sans-serif" font-size="19">17:14</text>
+  <text x="226" y="39" fill="#8de2c9" font-family="system-ui,sans-serif" font-size="18" font-weight="700">Escaneando…</text>
+  <rect x="14" y="64" width="432" height="46" rx="7" fill="#12252d"/>
+  <text x="30" y="94" fill="#ecf2f4" font-family="system-ui,sans-serif" font-size="21" font-weight="700">Canal activo: Ejemplo</text>
+  <rect x="14" y="121" width="432" height="62" rx="7" fill="#10252d"/>
+  <rect x="14" y="121" width="7" height="62" rx="3" fill="#a2e45b"/>
+  <text x="34" y="159" fill="#a2e45b" font-family="system-ui,sans-serif" font-size="18" font-weight="700">RX</text>
+  <text x="83" y="161" fill="#e8f1f4" font-family="system-ui,sans-serif" font-size="29" font-weight="700">---.-----</text>
+  <text x="363" y="160" fill="#b9cbd2" font-family="system-ui,sans-serif" font-size="15">MHz</text>
+  <rect x="14" y="194" width="432" height="62" rx="7" fill="#10252d"/>
+  <rect x="14" y="194" width="7" height="62" rx="3" fill="#ff6269"/>
+  <text x="34" y="232" fill="#ff6269" font-family="system-ui,sans-serif" font-size="18" font-weight="700">TX</text>
+  <text x="83" y="234" fill="#e8f1f4" font-family="system-ui,sans-serif" font-size="29" font-weight="700">---.-----</text>
+  <text x="363" y="233" fill="#b9cbd2" font-family="system-ui,sans-serif" font-size="15">MHz</text>
+  <text x="230" y="282" text-anchor="middle" fill="#91aab4" font-family="system-ui,sans-serif" font-size="13">Esquema ilustrativo · diseño de referencia</text>
+</svg>

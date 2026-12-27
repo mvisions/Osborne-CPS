@@ -1,0 +1,5 @@
+Osborne 2.4.33
+Base image: Osborne 2.4.33 with TETRA ACELP tables restored from 2.4.32
+Target: Baofeng DM-32/DM-32UV, HR_C7000 / CK803S
+CPS: osborne-cps-2.4.33.html (paired version)
+TETRA Voice: VFO and channel modes; physical RF validation required
