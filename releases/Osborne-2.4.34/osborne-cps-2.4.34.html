@@ -9685,7 +9685,7 @@ function createFlasher(deps) {
     // dumper follow the same release there, so a firmware release can be installed without republishing the CPS.
     // A local/offline copy still uses the folder picker below.
     async function loadPublishedRelease() {
-        if (location.protocol === 'file:' || currentRelease() || state.releaseLoading) return;
+        if (location.protocol === 'file:' || (currentRelease() && !state.releaseError) || state.releaseLoading) return;
         state.releaseLoading = true;
         state.releaseError = '';
         const request = ++state.releaseRequest;
