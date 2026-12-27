@@ -14,6 +14,10 @@ El CPS carga automáticamente el manifiesto y los paquetes de idioma. Incluye al
 
 Consulta [las instrucciones de idiomas](releases/Osborne-2.4.33/languages/README.md) y las [notas de versión](releases/Osborne-2.4.33/RELEASE-NOTES-v2.4.33.md).
 
+## Código fuente del firmware
+
+La fuente pública del firmware está en [DM32-Osborne-Firmware](https://github.com/mvisions/DM32-Osborne-Firmware), con la release correspondiente en la etiqueta `v2.4.33`.
+
 ## Publicación
 
 GitHub Actions publica en GitHub Pages el CPS, el firmware y los idiomas de la versión estable más reciente. Mantén cada paquete en `releases/Osborne-x.y.z/` y publica una Release con el HTML del CPS para que las instalaciones existentes puedan detectar la actualización.
