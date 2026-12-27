@@ -8,6 +8,10 @@ Abre [Osborne CPS](https://mvisions.github.io/Osborne-CPS/) en Chrome o Edge y c
 
 La versión publicada actual es 2.4.33. El CPS comprueba las nuevas versiones disponibles en [Releases](https://github.com/mvisions/Osborne-CPS/releases) y permite descargar el CPS actualizado. Los archivos de una versión están en `releases/Osborne-x.y.z/`.
 
+## Actualizacion automatica del firmware
+
+El CPS sincroniza cada hora la ultima release estable de [DM32-Osborne-Firmware](https://github.com/mvisions/DM32-Osborne-Firmware). Para que el firmware se instale automaticamente, cada release debe adjuntar `osbornedmr.bin`, `updater.bin`, `dumper.bin` y `VERSION.txt` con esos nombres.
+
 ## Idiomas
 
 El CPS carga automáticamente el manifiesto y los paquetes de idioma. Incluye alemán, español, francés, inglés de referencia, italiano, ruso, turco y chino. Ruso y chino usan `cjk.bin`; el CPS lo instala automáticamente cuando se necesita, también después de actualizar firmware.

@@ -7,6 +7,8 @@ on:
       - '.github/workflows/pages.yml'
       - 'releases/**'
   workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
 
 permissions:
   contents: read
@@ -23,7 +25,7 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Prepare the latest stable CPS, language packs, firmware, and manual
+      - name: Prepare the latest stable CPS and sync the latest firmware release
         shell: bash
         run: |
           set -euo pipefail
@@ -46,7 +48,17 @@ jobs:
           cp -a "$release/languages/." _site/languages/
           cp -a "$release/rtu/." _site/rtu/
           cp -a "$release/manual/." _site/manual/
-          cp "$release/release.json" _site/release.json
+          firmware_assets="https://github.com/mvisions/DM32-Osborne-Firmware/releases/latest/download"
+          curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors "$firmware_assets/osbornedmr.bin" -o _site/rtu/osbornedmr.bin
+          curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors "$firmware_assets/updater.bin" -o _site/rtu/tools/debug/updater/updater.bin
+          curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors "$firmware_assets/dumper.bin" -o _site/rtu/tools/backup/dumper/dumper.bin
+          curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors "$firmware_assets/VERSION.txt" -o _site/rtu/VERSION.txt
+          firmware_version="$(awk '$1 == "Osborne" { print $2; exit }' _site/rtu/VERSION.txt)"
+          if [[ ! "$firmware_version" =~ ^[0-9]+(\.[0-9]+)+$ ]]; then
+            echo "Invalid firmware version in latest DM32-Osborne-Firmware release: $firmware_version" >&2
+            exit 1
+          fi
+          jq -n --arg version "$firmware_version" '{format:"osborne-release",version:$version,files:{firmware:"rtu/osbornedmr.bin",updater:"rtu/tools/debug/updater/updater.bin",dumper:"rtu/tools/backup/dumper/dumper.bin",version:"rtu/VERSION.txt"}}' > _site/release.json
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:

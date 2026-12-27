@@ -9547,7 +9547,8 @@ function createFlasher(deps) {
         state.firmware = {name: file.name, size: bytes.length, image};
     }
 
-    // On the GitHub Pages CPS, load the release manifest and its matching update tools from the same site.
+    // On GitHub Pages, the CPS release manifest selects the firmware repository's latest assets. The updater and
+    // dumper follow the same release there, so a firmware release can be installed without republishing the CPS.
     // A local/offline copy still uses the folder picker below.
     async function loadPublishedRelease() {
         if (location.protocol === 'file:' || currentRelease() || state.releaseLoading) return;
@@ -9560,15 +9561,12 @@ function createFlasher(deps) {
             if (!response.ok) throw new Error(`release.json: HTTP ${response.status}`);
             const manifest = await response.json();
             if (manifest?.format !== 'osborne-release' ||
+                (typeof manifest.version !== 'string') || !/^[0-9]+(\.[0-9]+)+$/.test(manifest.version) ||
                 !manifest.files || !['firmware', 'updater', 'dumper', 'version'].every((key) =>
                     typeof manifest.files[key] === 'string')) {
                 throw new Error('The published Osborne release manifest is invalid or does not match this CPS.');
             }
-            if (manifest.version !== VERSION) {
-                if (cpsVersionCompare(manifest.version, VERSION) > 0) {
-                    state.newerVersion = manifest.version;
-                    return;
-                }
+            if (cpsVersionCompare(manifest.version, VERSION) < 0) {
                 throw new Error('The published firmware is older than this CPS.');
             }
             const entries = Object.entries(manifest.files);

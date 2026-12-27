@@ -1,5 +1,9 @@
 # Osborne 2.4.33
 
+## Actualización automática del CPS
+
+El CPS toma cada hora la última release estable de DM32-Osborne-Firmware. Las nuevas versiones se instalan sin cambiar el CPS si incluyen `osbornedmr.bin`, `updater.bin`, `dumper.bin` y `VERSION.txt` con los nombres previstos.
+
 - Mantiene los cambios grÃ¡ficos, el CPS, el manual y los idiomas de 2.4.32.
 - TETRA Voice estÃ¡ disponible en VFO y canales.
 - El canal TETRA conserva TMO/DMO en la ficha del canal; `*` mantenido alterna TMO/DMO solo en el VFO.
