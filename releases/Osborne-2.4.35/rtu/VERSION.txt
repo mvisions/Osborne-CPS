@@ -1,0 +1,3 @@
+Osborne 2.4.35
+Base: Osborne 2.4.34 + stable analog FM scan carrier qualification
+TETRA Voice: channel and VFO
