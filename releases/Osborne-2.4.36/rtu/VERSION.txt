@@ -1,0 +1,3 @@
+Osborne 2.4.36
+Base: Osborne 2.4.35 + GPS, Messages, Satellites and Last Heard moved to Utilities
+TETRA Voice: channel and VFO
