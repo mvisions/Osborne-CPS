@@ -1,0 +1,3 @@
+Osborne 2.4.39
+Base: Osborne 2.4.38 + NOAA Weather Radio and Aircraft ACARS tools
+TETRA Voice: channel and VFO
