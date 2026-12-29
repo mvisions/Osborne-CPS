@@ -9926,11 +9926,8 @@ function createFlasher(deps) {
     async function createCheckpointSession(firmware) {
         if (!firmware?.image) throw new Error(t('flNoFirmware'));
         if (typeof window.showDirectoryPicker !== 'function') throw new Error(t('flCheckpointUnsupported'));
-        if (!window.confirm(t('flCheckpointPermission'))) {
-            const cancelled = new Error(t('flCheckpointCancelled'));
-            cancelled.name = 'AbortError';
-            throw cancelled;
-        }
+        // This function is reached directly from the user's Update/Install click. Keep the picker before any
+        // asynchronous work or native confirm: Chromium requires the picker call to retain that user activation.
         const parent = await window.showDirectoryPicker({id: 'osborne-recovery', mode: 'readwrite'});
         const version = currentRelease()?.version || 'firmware';
         const baseName = `Osborne-Install-${version}-${Date.now()}`;
@@ -9995,8 +9992,8 @@ function createFlasher(deps) {
         }
     }
 
-    async function loadCheckpointSession() {
-        const folder = await recoveryFolderForContinue();
+    async function loadCheckpointSession(folder = null) {
+        if (!folder) folder = await recoveryFolderForContinue();
         const candidates = (await Promise.all([
             readCheckpointSlot(folder, 'checkpoint-a.json'),
             readCheckpointSlot(folder, 'checkpoint-b.json'),
@@ -10113,7 +10110,14 @@ function createFlasher(deps) {
         if (state.busy) return toast(t('flBusy'));
         if (!getLink()?.connected) return toast(t('flConnectFirst'), 6000);
         try {
-            const checkpoint = await loadCheckpointSession();
+            let checkpoint = state.checkpoint;
+            if (!checkpoint) {
+                if (typeof window.showDirectoryPicker !== 'function') throw new Error(t('flCheckpointUnsupported'));
+                // If this page was reopened after a power cut, open the folder picker directly from this click.
+                // Loading the stored handle from IndexedDB first would lose Chromium's transient user activation.
+                const folder = await window.showDirectoryPicker({id: 'osborne-recovery', mode: 'readwrite'});
+                checkpoint = await loadCheckpointSession(folder);
+            }
             state.checkpoint = checkpoint;
             state.firmware = {name: checkpoint.record.firmwareName || 'osbornedmr.bin',
                 size: checkpoint.image.byteLength, image: checkpoint.image};
