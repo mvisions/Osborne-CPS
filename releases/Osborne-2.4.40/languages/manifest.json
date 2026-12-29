@@ -1,0 +1,17 @@
+{
+  "format": "osborne-language-packs",
+  "version": 1,
+  "reference": "en.json",
+  "languages": [
+    { "file": "de.json" },
+    { "file": "es.json" },
+    { "file": "fr.json" },
+    { "file": "it.json" },
+    { "file": "ru.json" },
+    { "file": "tr.json" },
+    { "file": "zh.json" }
+  ],
+  "fonts": [
+    { "name": "cjk", "file": "cjk.bin" }
+  ]
+}
