@@ -1,0 +1,3 @@
+Osborne 2.5.40
+Base: Osborne 2.4.39 + TETRA FD6818B set-up B raw receive and FM weak-station search
+SK2+0: hidden menu from channel or VFO with receive audio retained
