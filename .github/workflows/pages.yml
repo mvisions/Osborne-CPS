@@ -48,16 +48,35 @@ jobs:
           cp -a "$release/languages/." _site/languages/
           cp -a "$release/rtu/." _site/rtu/
           cp -a "$release/manual/." _site/manual/
-          firmware_assets="https://github.com/mvisions/DM32-Osborne-Firmware/releases/latest/download"
-          curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors "$firmware_assets/osbornedmr.bin" -o _site/rtu/osbornedmr.bin
-          curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors "$firmware_assets/updater.bin" -o _site/rtu/tools/debug/updater/updater.bin
-          curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors "$firmware_assets/dumper.bin" -o _site/rtu/tools/backup/dumper/dumper.bin
-          curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors "$firmware_assets/VERSION.txt" -o _site/rtu/VERSION.txt
-          # Release assets can preserve Windows CRLF (and older VERSION.txt files may carry a UTF-8 BOM).
-          firmware_version="$(awk '$1 ~ /Osborne$/ { gsub(/\r/, "", $2); print $2; exit }' _site/rtu/VERSION.txt)"
-          if [[ ! "$firmware_version" =~ ^[0-9]+(\.[0-9]+)+$ ]]; then
-            echo "Invalid firmware version in latest DM32-Osborne-Firmware release: $firmware_version" >&2
+          # Keep a newer firmware bundled with this CPS instead of downgrading it to
+          # an older GitHub Release. Future releases still sync automatically.
+          packaged_version="$(awk '$1 ~ /Osborne$/ { gsub(/\r/, "", $2); print $2; exit }' _site/rtu/VERSION.txt)"
+          if [[ ! "$packaged_version" =~ ^[0-9]+(\.[0-9]+)+$ ]]; then
+            echo "Invalid packaged firmware version: $packaged_version" >&2
             exit 1
+          fi
+          firmware_assets="https://github.com/mvisions/DM32-Osborne-Firmware/releases/latest/download"
+          latest_dir="$(mktemp -d)"
+          curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors "$firmware_assets/osbornedmr.bin" -o "$latest_dir/osbornedmr.bin"
+          curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors "$firmware_assets/updater.bin" -o "$latest_dir/updater.bin"
+          curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors "$firmware_assets/dumper.bin" -o "$latest_dir/dumper.bin"
+          curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors "$firmware_assets/VERSION.txt" -o "$latest_dir/VERSION.txt"
+          # Release assets can preserve Windows CRLF (and older VERSION.txt files may carry a UTF-8 BOM).
+          latest_version="$(awk '$1 ~ /Osborne$/ { gsub(/\r/, "", $2); print $2; exit }' "$latest_dir/VERSION.txt")"
+          if [[ ! "$latest_version" =~ ^[0-9]+(\.[0-9]+)+$ ]]; then
+            echo "Invalid firmware version in latest DM32-Osborne-Firmware release: $latest_version" >&2
+            exit 1
+          fi
+          newest_version="$(printf '%s\n%s\n' "$packaged_version" "$latest_version" | sort -V | tail -n 1)"
+          if [[ "$newest_version" == "$latest_version" ]]; then
+            cp "$latest_dir/osbornedmr.bin" _site/rtu/osbornedmr.bin
+            cp "$latest_dir/updater.bin" _site/rtu/tools/debug/updater/updater.bin
+            cp "$latest_dir/dumper.bin" _site/rtu/tools/backup/dumper/dumper.bin
+            cp "$latest_dir/VERSION.txt" _site/rtu/VERSION.txt
+            firmware_version="$latest_version"
+          else
+            echo "Keeping bundled Osborne $packaged_version; latest remote release is $latest_version."
+            firmware_version="$packaged_version"
           fi
           jq -n --arg version "$firmware_version" '{format:"osborne-release",version:$version,files:{firmware:"rtu/osbornedmr.bin",updater:"rtu/tools/debug/updater/updater.bin",dumper:"rtu/tools/backup/dumper/dumper.bin",version:"rtu/VERSION.txt"}}' > _site/release.json
       - name: Configure GitHub Pages
