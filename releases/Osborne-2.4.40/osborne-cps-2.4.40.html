@@ -3511,15 +3511,18 @@ class Codeplug {
         }
         this.rxGroups = [];
         for (let i = 0; i < L.RX_GROUPS_MAX; i++) {
-            if (img[L.RX_GROUP_LENGTHS + i] !== 0) {
+            const count = img[L.RX_GROUP_LENGTHS + i];
+            if ((count > 0) && (count <= (L.RX_GROUP_CONTACTS + 1))) {
                 const at = L.RX_GROUPS + (i * L.RX_GROUP_SIZE);
                 const contacts = [];
-                for (let j = 0; j < L.RX_GROUP_CONTACTS; j++) {
+                for (let j = 0; j < (count - 1); j++) {
                     const c = u16(img, at + 16 + (2 * j));
                     if (c === 0) {
                         break;
                     }
-                    contacts.push(c);
+                    if (c !== 0xFFFF) {
+                        contacts.push(c);
+                    }
                 }
                 this.rxGroups.push({number: i + 1, name: readName(img, at, 16), contacts});
             }
@@ -4216,6 +4219,7 @@ const LANG = {
         checkNac: '{name}: the NAC is not 000 to FFF',
         checkZoneChannel: 'Zone {name}: channel {number} does not exist',
         checkGroupContact: 'TG list {name}: contact {number} does not exist',
+        fileRadioSettings: 'This file contains radio settings. Apply them when writing to the radio? Cancel keeps them in the file but skips writing them.',
         writeAnyway: 'Write anyway',
         zoneFull: 'A zone holds at most 80 channels',
         listFull: 'A TG list holds at most 32 contacts',
@@ -4913,6 +4917,7 @@ const LANG = {
         checkNac: '{name}: el NAC no está entre 000 y FFF',
         checkZoneChannel: 'Zona {name}: el canal {number} no existe',
         checkGroupContact: 'Lista TG {name}: el contacto {number} no existe',
+        fileRadioSettings: 'Este archivo contiene ajustes de radio. ¿Aplicarlos al escribir en la radio? Cancelar los conserva en el archivo, pero no los escribe.',
         writeAnyway: 'Escribir de todos modos',
         zoneFull: 'Una zona admite como máximo 80 canales',
         listFull: 'Una lista TG admite como máximo 32 contactos',
@@ -5580,6 +5585,7 @@ const LANG = {
         checkNac: '{name}: NAC не в пределах 000–FFF',
         checkZoneChannel: 'Зона {name}: канала {number} нет',
         checkGroupContact: 'Список TG {name}: контакта {number} нет',
+        fileRadioSettings: 'В файле есть настройки радиостанции. Применить их при записи? Отмена сохранит их в файле, но не запишет в радиостанцию.',
         writeAnyway: 'Всё равно записать',
         zoneFull: 'В зоне может быть не более 80 каналов',
         listFull: 'В списке TG может быть не более 32 контактов',
@@ -6240,6 +6246,7 @@ const LANG = {
         checkNac: '{name}：NAC 不在 000 到 FFF 之间',
         checkZoneChannel: '区域 {name}：信道 {number} 不存在',
         checkGroupContact: 'TG 列表 {name}：联系人 {number} 不存在',
+        fileRadioSettings: '此文件包含电台设置。写入电台时应用这些设置吗？选择“取消”会保留文件中的设置，但不写入电台。',
         writeAnyway: '仍然写入',
         zoneFull: '区域最多 80 个信道',
         listFull: 'TG 列表最多 32 个联系人',
@@ -11714,7 +11721,7 @@ function validateCodeplug(cp) {
     }
     for (const group of cp.rxGroups ?? []) {
         for (const index of group.contacts) {
-            if (!contacts.has(index)) {
+            if ((index !== 0) && (index !== 0xFFFF) && !contacts.has(index)) {
                 warnings.push(issue('checkGroupContact', {name: group.name || `#${group.number}`, number: index}));
             }
         }
@@ -13186,7 +13193,12 @@ async function openFile(file) {
         toast(t('badFile'));
         return;
     }
-    app.codeplug = new Codeplug(data.slice(head.length));
+    const incoming = new Codeplug(data.slice(head.length));
+    if (incoming.settings.valid) {
+        // Make explicit whether settings from the opened file should be written to the radio.
+        incoming.settings.dirty = window.confirm(t('fileRadioSettings'));
+    }
+    app.codeplug = incoming;
     app.selectedChannel = null;
     render();
 }

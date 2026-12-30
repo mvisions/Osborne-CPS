@@ -1,0 +1,10 @@
+{
+  "format": "osborne-release",
+  "version": "2.5.42",
+  "files": {
+    "firmware": "rtu/osbornedmr.bin",
+    "updater": "rtu/tools/debug/updater/updater.bin",
+    "dumper": "rtu/tools/backup/dumper/dumper.bin",
+    "version": "rtu/VERSION.txt"
+  }
+}
