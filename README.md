@@ -6,7 +6,7 @@ Web CPS, firmware y paquetes de idioma para radios compatibles Osborne.
 
 Abre [Osborne CPS](https://mvisions.github.io/Osborne-CPS/) en Chrome o Edge y conecta la radio por USB. El CPS obtiene el firmware y los idiomas publicados desde este sitio; no hace falta descargar los paquetes por separado. En **Firmware**, pulsa **Actualizar Osborne** para escribir el firmware en la radio. Consulta el [manual ilustrado](https://mvisions.github.io/Osborne-CPS/manual/) para aprender a navegar por el CPS, programar canales y usar las funciones básicas de la radio.
 
-La siguiente versión CPS preparada es 2.5.42. En **Ir a casa**, permite configurar qué distancia corresponde al 100 %, leerla y escribirla en la radio, y muestra una vista previa de la brújula y el medidor de luces. Incluye firmware Osborne 2.5.43. El despliegue compara las versiones para no sustituir un firmware empaquetado más nuevo; las releases posteriores se sincronizan automáticamente. Los archivos están en `releases/Osborne-x.y.z/`.
+La versión publicada actual del CPS es 2.5.42. En **Ir a casa**, permite configurar qué distancia corresponde al 100 %, leerla y escribirla en la radio, y muestra una vista previa de la brújula y el medidor de luces. Incluye firmware Osborne 2.5.43. El despliegue compara las versiones para no sustituir un firmware empaquetado más nuevo; las releases posteriores se sincronizan automáticamente. Los archivos están en `releases/Osborne-x.y.z/`.
 
 ## Donaciones
 
