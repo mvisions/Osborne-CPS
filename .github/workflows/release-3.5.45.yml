@@ -1,0 +1,25 @@
+name: Publish Osborne CPS 3.5.45
+
+on:
+  push:
+    tags: ['v3.5.45']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify package and publish the CPS download
+        working-directory: releases/Osborne-3.5.45
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum --check SHA256SUMS.txt
+          gh release create v3.5.45 osborne-cps-3.5.45.html --verify-tag --latest \
+            --repo "$GITHUB_REPOSITORY" --title 'Osborne CPS 3.5.45' \
+            --notes-file RELEASE-NOTES-v3.5.45.md

@@ -6,7 +6,7 @@ Web CPS, firmware y paquetes de idioma para radios compatibles Osborne.
 
 Abre [Osborne CPS](https://mvisions.github.io/Osborne-CPS/) en Chrome o Edge y conecta la radio por USB. El CPS obtiene el firmware y los idiomas publicados desde este sitio; no hace falta descargar los paquetes por separado. En **Firmware**, pulsa **Actualizar Osborne** para escribir el firmware en la radio. Consulta el [manual ilustrado](https://mvisions.github.io/Osborne-CPS/manual/) para aprender a navegar por el CPS, programar canales y usar las funciones básicas de la radio.
 
-La versión publicada actual del CPS es 2.5.45. Añade la casilla de roaming DMR por canal; los miembros compatibles de la misma zona forman la lista y el firmware pasa al candidato con mejor señal DMR válida cuando el canal actual se debilita. Conserva RX 700–900 MHz, TX bloqueada en ese rango y la escala de Ir a casa.
+La versión actual es [Osborne CPS 3.5.45](https://github.com/mvisions/Osborne-CPS/releases/tag/v3.5.45). Incluye botones compactos con iconos, temas propios del CPS y vistas ampliadas para las secciones que necesitan más espacio. La personalización del walkie se mantiene en **Temas**.
 
 ## Donaciones
 
@@ -20,7 +20,7 @@ El CPS sincroniza cada hora la ultima release estable de [DM32-Osborne-Firmware]
 
 El CPS carga automáticamente el manifiesto y los paquetes de idioma. Incluye alemán, español, francés, inglés de referencia, italiano, ruso, turco y chino. Ruso y chino usan `cjk.bin`; el CPS lo instala automáticamente cuando se necesita, también después de actualizar firmware.
 
-Consulta [las instrucciones de idiomas](releases/Osborne-2.5.45/languages/README.md) y las [notas de versión](releases/Osborne-2.5.45/RELEASE-NOTES-v2.5.45.md).
+Consulta [las instrucciones de idiomas](releases/Osborne-3.5.45/languages/README.md) y las [notas de versión](releases/Osborne-3.5.45/RELEASE-NOTES-v3.5.45.md).
 
 ## Código fuente del firmware
 
