@@ -6,7 +6,7 @@ Web CPS, firmware y paquetes de idioma para radios compatibles Osborne.
 
 Abre [Osborne CPS](https://mvisions.github.io/Osborne-CPS/) en Chrome o Edge y conecta la radio por USB. El CPS obtiene el firmware y los idiomas publicados desde este sitio; no hace falta descargar los paquetes por separado. En **Firmware**, pulsa **Actualizar Osborne** para escribir el firmware en la radio. Consulta el [manual ilustrado](https://mvisions.github.io/Osborne-CPS/manual/) para aprender a navegar por el CPS, programar canales y usar las funciones básicas de la radio.
 
-La versión actual es [Osborne CPS 3.6.46](https://github.com/mvisions/Osborne-CPS/releases/tag/v3.6.46). Incluye el firmware 2.6.46, un menú ACARS con perfiles por continente y un único menú NOAA para satélites meteorológicos y radio del tiempo.
+La versión actual es [Osborne CPS 3.6.47](https://github.com/mvisions/Osborne-CPS/releases/tag/v3.6.47). Incluye el firmware 2.6.46, un menú ACARS con perfiles por continente y un único menú NOAA para satélites meteorológicos y radio del tiempo.
 
 ## Donaciones
 
@@ -20,7 +20,7 @@ El CPS sincroniza cada hora la ultima release estable de [DM32-Osborne-Firmware]
 
 El CPS carga automáticamente el manifiesto y los paquetes de idioma. Incluye alemán, español, francés, inglés de referencia, italiano, ruso, turco y chino. Ruso y chino usan `cjk.bin`; el CPS lo instala automáticamente cuando se necesita, también después de actualizar firmware.
 
-Consulta [las instrucciones de idiomas](releases/Osborne-3.6.46/languages/README.md) y las [notas de versión](releases/Osborne-3.6.46/RELEASE-NOTES-v3.6.46.md).
+Consulta [las instrucciones de idiomas](releases/Osborne-3.6.47/languages/README.md) y las [notas de versión](releases/Osborne-3.6.47/RELEASE-NOTES-v3.6.47.md).
 
 ## Código fuente del firmware
 
