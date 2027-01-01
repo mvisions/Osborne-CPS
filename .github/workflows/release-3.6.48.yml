@@ -1,0 +1,30 @@
+name: Publish Osborne CPS 3.6.48
+
+on:
+  push:
+    tags: ['v3.6.48']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify package and publish the CPS download
+        working-directory: releases/Osborne-3.6.48
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha256sum --check SHA256SUMS.txt
+          test "$(jq -r .version release.json)" = '2.6.47'
+          test "$(head -1 rtu/VERSION.txt)" = 'Osborne 2.6.47'
+          grep -qF 'Osborne CPS 3.6.48' osborne-cps-3.6.48.html
+          grep -aqF '2.6.47' rtu/osbornedmr.bin
+          gh release create v3.6.48 osborne-cps-3.6.48.html --verify-tag --latest \
+            --repo "$GITHUB_REPOSITORY" --title 'Osborne CPS 3.6.48' \
+            --notes-file RELEASE-NOTES-v3.6.48.md
